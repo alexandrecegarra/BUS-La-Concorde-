@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T07:40+00:00",
+ "updated": "2026-11-29T16:59+00:00",
  "source": "WSL Institute for Snow and Avalanche Research SLF, www.slf.ch (CC BY 4.0)",
  "stations": [
   {
@@ -7,8 +7,8 @@
    "label": "Montana",
    "elevation": 1590,
    "note": "Observer plot in the resort, measured every morning in season",
-   "hs": 32,
-   "date": "2026-11-28T06:00:00Z",
+   "hs": 31,
+   "date": "2026-11-29T06:00:00Z",
    "new24": 0
   },
   {
@@ -17,7 +17,7 @@
    "elevation": 2459,
    "note": "Automatic station, 9 km east of Crans-Montana",
    "hs": 123,
-   "date": "2026-11-29T07:30:00Z",
+   "date": "2026-11-29T16:30:00Z",
    "new24": null
   }
  ]
