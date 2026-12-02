@@ -529,6 +529,10 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   }
   // ── Weather (Open-Meteo, fetched by the viewer's browser) ──
   const ALTS = [1500, 2200, 3000];
+  // One real point per altitude (Crans, Les Violettes, Pointe de la Plaine Morte): Open-Meteo only adjusts
+  // temperature to the `elevation` parameter; snow cover is the model value of the grid cell, so the three
+  // altitudes must query three different places or they all show the same snow depth.
+  const PTS = [[46.312, 7.477], [46.343, 7.493], [46.371, 7.487]];
   let alt = +(store.get('alt') || 0); if (!(alt in ALTS)) alt = 0;
   const wxCache = {};
   const I = {
@@ -567,7 +571,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
       sd = (d.hourly.snow_depth || [])[k];
     }
     const dd = d.daily;
-    const depth = sd == null ? null : Math.round(sd * 100);
+    const depth = sd == null ? null : Math.round(sd * 100);  // metres → cm
     const total = Math.round(dd.snowfall_sum.reduce((x, y) => x + (y || 0), 0));
     $('wx-now').innerHTML = `<div class="wxcur">${svg(ic)}<span class="wxt">${Math.round(c.temperature_2m)}°</span><span class="wxd"><b>${lbl}</b>Wind ${Math.round(c.wind_speed_10m)} km/h${fl}</span></div>`;
     $('wx-snow').innerHTML = `<div><span class="k">Fresh snow, next 5 days</span><span class="v">${total > 0 ? '+' + total + ' cm' : '0 cm'}</span><span class="k">forecast at ${ALTS[alt]} m</span></div><div><span class="k">Model snow cover</span><span class="v">${depth == null ? '–' : depth + ' cm'}</span><span class="k">estimate at ${ALTS[alt]} m</span></div>`;
@@ -585,7 +589,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
     if (wxCache[a] && Date.now() - wxCache[a].at < 15 * 60000) return wxRender(wxCache[a].d);
     wxRender(wxCache[a] ? wxCache[a].d : undefined);
     if (!wxCache[a]) $('wx-now').innerHTML = '<p>Loading the forecast…</p>';
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=46.32&longitude=7.49&elevation=' + ALTS[a] +
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + PTS[a][0] + '&longitude=' + PTS[a][1] + '&elevation=' + ALTS[a] +
       '&current=temperature_2m,weather_code,wind_speed_10m&hourly=freezing_level_height,snow_depth' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&timezone=Europe%2FZurich&forecast_days=5';
     // MeteoSwiss ICON-CH1/CH2 (1–2 km, official Swiss model); fall back to Open-Meteo's best match if unavailable
