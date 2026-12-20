@@ -431,6 +431,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
     if (mode === 'lv') return !code || ['lv', 'ls', 'mer', 'lvsm'].includes(code);
     if (mode === 'sam') return runs(code, 6);
     if (mode === 'dim') return runs(code, 0);
+    return runs(code, dow);
   }
 
   const store = {
@@ -466,7 +467,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
     $('view-main').hidden = dir === 'fiches';
     $('view-fiches').hidden = dir !== 'fiches';
     if (dir === 'fiches') return;
-    document.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', p.dataset.day === mode));
+    document.querySelectorAll('.pill[data-day]').forEach(p => p.setAttribute('aria-pressed', p.dataset.day === mode));
     $('legend').innerHTML = legendHTML();
     $('stops').innerHTML = dir === 'aller'
       ? 'Your stops near La Concorde: board at <b>Les Ehripis</b> for the 432 and 433, or at <b>Pirraparc</b> for the 353.'
@@ -506,7 +507,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   let lastDir = dir === 'fiches' ? 'aller' : dir;
   $('open-fiches').addEventListener('click', () => { lastDir = dir; dir = 'fiches'; render(); window.scrollTo(0, 0); });
   $('close-fiches').addEventListener('click', () => { dir = lastDir; render(); window.scrollTo(0, 0); });
-  document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => { mode = p.dataset.day; render(); }));
+  document.querySelectorAll('.pill[data-day]').forEach(p => p.addEventListener('click', () => { mode = p.dataset.day; render(); }));
   const SECS = ['bus', 'pistes', 'restos', 'contacts'];
   let sec = SECS.includes(H) ? H : (H === 'aller' || H === 'retour' || H === 'fiches') ? 'bus' : (store.get('sec') || 'bus');
   if (!SECS.includes(sec)) sec = 'bus';

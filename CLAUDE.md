@@ -43,6 +43,8 @@ Alexandre works from his iPhone only and does not edit code. He asks for changes
   tap opens the Skaping viewer (big, can be turned). `.github/workflows/webcams.yml` runs `scripts/fetch_webcams.py` hourly: it reads
   the og:image of each Skaping page and of the Roundshot page (followed to the storage2.roundshot.com JPEG) and writes `data/webcams.json`
   (keeps the previous photo on failure). Never link to the resort's webcam list page. Cameras listed on https://www.crans-montana.ch/fr/webcam.
+- Pills: bus day pills are `.pill[data-day]`, weather altitude pills are `.wx .pill[data-alt]`. Always scope selectors this way: a bare `.pill`
+  selector once made the altitude buttons reset the bus day filter, emptying the bus grid (fixed Dec 2026).
 - Section headings and labels: Slopes (weather with webcam, live map, piste map, lift ticket number).
 
 ## Contents at a glance
