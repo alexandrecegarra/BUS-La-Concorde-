@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T05:53+00:00",
+ "updated": "2026-12-21T15:45+00:00",
  "source": "WSL Institute for Snow and Avalanche Research SLF, www.slf.ch (CC BY 4.0)",
  "stations": [
   {
@@ -7,17 +7,17 @@
    "label": "Montana",
    "elevation": 1590,
    "note": "Observer plot in the resort, measured every morning in season",
-   "hs": 34,
-   "date": "2026-12-20T06:00:00Z",
-   "new24": 8
+   "hs": 39,
+   "date": "2026-12-21T06:00:00Z",
+   "new24": 7
   },
   {
    "code": "TRU2",
    "label": "Trubelboden",
    "elevation": 2459,
    "note": "Automatic station, 9 km east of Crans-Montana",
-   "hs": 154,
-   "date": "2026-12-21T05:30:00Z",
+   "hs": 153,
+   "date": "2026-12-21T15:30:00Z",
    "new24": null
   }
  ]
