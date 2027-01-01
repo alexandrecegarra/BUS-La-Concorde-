@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T16:47+00:00",
+ "updated": "2027-01-01T23:50+00:00",
  "source": "WSL Institute for Snow and Avalanche Research SLF, www.slf.ch (CC BY 4.0)",
  "stations": [
   {
@@ -16,8 +16,8 @@
    "label": "Trubelboden",
    "elevation": 2459,
    "note": "Automatic station, 9 km east of Crans-Montana",
-   "hs": 179,
-   "date": "2027-01-01T16:30:00Z",
+   "hs": 192,
+   "date": "2027-01-01T23:30:00Z",
    "new24": null
   }
  ]
